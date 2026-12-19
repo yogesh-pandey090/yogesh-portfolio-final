@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yogesh-pandey090.github.io/yogesh-portfolio/sitemap.xml
+Sitemap: https://yogesh-portfolio-final.vercel.app/sitemap.xml
