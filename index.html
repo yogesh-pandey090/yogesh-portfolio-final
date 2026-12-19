@@ -264,7 +264,7 @@
                 </div>
               </div>
 
-              <div class="terminal-card tilt-3d" data-tilt-max="4">
+              <div class="terminal-card tilt-3d" id="java-terminal-card" data-tilt-max="4">
                 <div class="terminal-header">
                 <div class="terminal-controls">
                   <span class="terminal-dot dot-red"></span>
@@ -317,6 +317,7 @@
                     <button type="button" class="java-btn java-btn-run" id="btn-java-run" title="Compile &amp; Run (Ctrl+Enter)">▶ Run</button>
                     <button type="button" class="java-btn" id="btn-java-reset" title="Reset to example">↺ Reset</button>
                     <button type="button" class="java-btn" id="btn-java-clear" title="Clear output">Clear</button>
+                    <button type="button" class="java-btn java-btn-fullscreen" id="btn-java-fullscreen" aria-label="Enter fullscreen Java workspace" aria-pressed="false" title="Fullscreen workspace (Esc to exit)">⛶ Fullscreen</button>
                   </div>
                 </div>
 
@@ -1201,10 +1202,10 @@
     </div>
   </footer>
 
-  <!-- Ask Yogesh AI Assistant Floating Launcher & Chat Window -->
+  <!-- Ask Yogi AI Assistant Floating Launcher & Chat Window -->
   <aside aria-label="AI Portfolio Assistant">
     <div class="ai-launcher" id="ai-launcher">
-      <div class="ai-launcher-tooltip">Ask Yogesh AI</div>
+      <div class="ai-launcher-tooltip">Ask Yogi AI</div>
       <div class="ai-robot-stage" id="ai-robot-stage" aria-hidden="true">
         <div class="ai-robot-hi-bubble">Hi!</div>
         <div class="ai-robot-clip">
@@ -1277,7 +1278,7 @@
           </div>
         </div>
       </div>
-      <button class="ai-launcher-btn" id="ai-launcher-btn" aria-label="Open Ask Yogesh AI Assistant">
+      <button class="ai-launcher-btn" id="ai-launcher-btn" aria-label="Open Ask Yogi AI Assistant">
         <div class="ai-orb-core"></div>
         <span class="ai-launcher-badge">AI</span>
       </button>
@@ -1287,42 +1288,75 @@
     <div class="ai-chat-window" id="ai-chat-window" role="dialog" aria-labelledby="ai-chat-heading" aria-modal="true">
       <div class="ai-chat-header">
         <div class="ai-header-info">
+          <button type="button" class="ai-icon-btn" id="ai-sidebar-toggle" aria-label="Toggle conversation history" aria-expanded="false" title="Conversations">☰</button>
           <div class="ai-avatar">
             <div class="ai-orb-core" style="width: 14px; height: 14px;"></div>
           </div>
           <div>
             <div class="ai-name-title" id="ai-chat-heading">
-              Ask Yogesh AI <span class="badge badge-emerald" style="font-size: 9px; padding: 1px 4px;">Verified</span>
+              Ask Yogi AI <span class="badge badge-emerald" style="font-size: 9px; padding: 1px 4px;">2.0</span>
             </div>
             <div class="ai-status-text">● Portfolio Knowledge Grounded</div>
           </div>
         </div>
-        <button class="btn-ghost" id="ai-close-btn" aria-label="Close AI Assistant">✕</button>
-      </div>
-
-      <div class="ai-chat-messages" id="ai-chat-messages">
-        <div class="chat-bubble bot">
-          👋 Hello! I am Yogesh's AI assistant. Ask me anything about his <strong>projects</strong>, <strong>Java DSA
-            problem-solving track</strong>, <strong>education at Parul University</strong>, or <strong>internship
-            availability</strong>.
+        <div class="ai-header-actions">
+          <button type="button" class="ai-icon-btn" id="ai-new-chat-btn" aria-label="Start new conversation" title="New Chat">+</button>
+          <button type="button" class="ai-icon-btn" id="ai-expand-btn" aria-label="Expand chat window" aria-pressed="false" title="Expand / Compact">⛶</button>
+          <button type="button" class="btn-ghost" id="ai-close-btn" aria-label="Close AI Assistant">✕</button>
         </div>
       </div>
 
-      <!-- Suggested Quick Prompt Pills -->
-      <div class="ai-suggested-prompts">
-        <button class="prompt-pill">🚀 Show Projects</button>
-        <button class="prompt-pill">📄 Download Resume</button>
-        <button class="prompt-pill">🐙 Open GitHub</button>
-        <button class="prompt-pill">📜 Deloitte Certificate</button>
-        <button class="prompt-pill">🔄 Refresh Stats</button>
-        <button class="prompt-pill">📬 Go to Contact</button>
-      </div>
+      <div class="ai-workspace">
+        <aside class="ai-sidebar" id="ai-sidebar" aria-label="Conversation history">
+          <div class="ai-sidebar-top">
+            <button type="button" class="ai-sidebar-new-btn" id="ai-sidebar-new-btn">+ New Chat</button>
+          </div>
+          <div class="ai-conv-list" id="ai-conv-list" role="list"></div>
+          <div class="ai-sidebar-footer">
+            <div class="ai-memory-indicator" id="ai-memory-indicator" title="Saved in this browser's localStorage only (not synced across devices). Clearing browser storage removes saved chats.">
+              💾 Local Memory: Checking...
+            </div>
+            <button type="button" class="ai-clear-all-btn" id="ai-clear-all-btn">Clear All Chats</button>
+            <div class="ai-clear-confirm-bar" id="ai-clear-confirm-bar" hidden>
+              <span>Clear all?</span>
+              <button type="button" class="ai-clear-yes-btn" id="ai-clear-yes-btn">Yes</button>
+              <button type="button" class="ai-clear-no-btn" id="ai-clear-no-btn">No</button>
+            </div>
+          </div>
+        </aside>
 
-      <!-- Chat Input Bar -->
-      <div class="ai-chat-input-bar">
-        <input type="text" class="ai-input-field" id="ai-input-field" placeholder="Ask a question about Yogesh..."
-          autocomplete="off">
-        <button class="ai-send-btn" id="ai-send-btn" aria-label="Send query">➤</button>
+        <div class="ai-main-pane">
+          <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite">
+            <div class="chat-bubble bot">
+              👋 Hello! I am <strong>Yogesh AI 2.0</strong>. Ask me anything about <strong>Java, DSA, AI/ML, debugging</strong>, or Yogesh's <strong>projects, education &amp; experience</strong>.
+            </div>
+          </div>
+
+          <!-- Suggested Quick Prompt Pills -->
+          <div class="ai-suggested-prompts">
+            <button type="button" class="prompt-pill">🚀 Show Projects</button>
+            <button type="button" class="prompt-pill">📄 Download Resume</button>
+            <button type="button" class="prompt-pill">🐙 Open GitHub</button>
+            <button type="button" class="prompt-pill">📜 Deloitte Certificate</button>
+            <button type="button" class="prompt-pill">🔄 Refresh Stats</button>
+            <button type="button" class="prompt-pill">📬 Go to Contact</button>
+          </div>
+
+          <!-- Attachment Preview Strip -->
+          <div class="ai-attachment-preview" id="ai-attachment-preview" hidden></div>
+
+          <!-- Chat Input Bar -->
+          <div class="ai-chat-input-bar">
+            <button type="button" class="ai-search-toggle" id="ai-search-toggle" aria-label="Check web search status" aria-pressed="false" title="Web search unavailable on free-tier setup">🌐</button>
+            <button type="button" class="ai-attach-btn" id="ai-attach-btn" aria-label="Attach image or document" title="Attach PNG, JPEG, WEBP, PDF, or TXT (max 600 KB)">📎</button>
+            <input type="file" id="ai-file-input" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,image/png,image/jpeg,image/webp,application/pdf,text/plain" multiple hidden>
+            <button type="button" class="ai-mic-btn" id="ai-mic-btn" aria-label="Voice input" aria-pressed="false" title="Speak into microphone (browser Web Speech API)">🎙</button>
+            <input type="text" class="ai-input-field" id="ai-input-field" placeholder="Ask about Java, DSA, or Yogesh's work..."
+              autocomplete="off">
+            <button type="button" class="ai-stop-btn" id="ai-stop-btn" aria-label="Stop generating" hidden>■ Stop</button>
+            <button type="button" class="ai-send-btn" id="ai-send-btn" aria-label="Send query">➤</button>
+          </div>
+        </div>
       </div>
     </div>
   </aside>

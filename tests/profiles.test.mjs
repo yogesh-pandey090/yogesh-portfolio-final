@@ -2,6 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { PORTFOLIO_DATA } from '../js/config.js';
+import {
+  detectSpeechLanguage,
+  normalizeSpeechText,
+  selectBestVoice,
+  chunkSpeechText,
+  getSpeechProsody
+} from '../js/modules/ai-speech.js';
 import codolioHandler from '../api/codolio.js';
 import codeforcesHandler from '../api/codeforces.js';
 import leetcodeHandler from '../api/leetcode.js';
@@ -95,4 +102,71 @@ test('/api/leetcode returns GraphQL payload, non-200 error, or 504 on timeout', 
   assert.equal(timeout.status, 504);
 
   globalThis.fetch = origFetch;
+});
+
+test('Multilingual speech detection, Hinglish/DSA normalization, chunking, and voice fallback', () => {
+  // 1. English paragraph
+  const enPara = 'Yogesh built full-stack applications using Java, Python, and MySQL with clean architecture.';
+  assert.equal(detectSpeechLanguage(enPara), 'en');
+
+  // 2. Roman Hinglish paragraph (Hindi + English mixed)
+  const hinglishPara = 'Dekho bhai, HashMap mein lookup O(1) hota hai, lekin agar collision zyada ho toh complexity O(n) ho sakti hai.';
+  assert.equal(detectSpeechLanguage(hinglishPara), 'hinglish');
+  const normHinglish = normalizeSpeechText(hinglishPara, 'hinglish');
+  assert.ok(normHinglish.includes('Hash Map'), 'Should normalize Java HashMap term');
+  assert.ok(normHinglish.includes('O of 1'), 'Should normalize O(1)');
+  assert.ok(normHinglish.includes('O of n'), 'Should normalize O(n)');
+  assert.ok(normHinglish.includes('daykho') && normHinglish.includes('hay') && normHinglish.includes('laykin'),
+    'Should phonetically normalize Roman Hinglish words');
+
+  // 3. Hindi words written in Roman script
+  const romanHindi = 'Namaste aap kaise ho, aaj hum naya topic samjhenge.';
+  assert.equal(detectSpeechLanguage(romanHindi), 'hinglish');
+
+  // 4. Java/DSA technical explanations
+  const dsaText = 'In Java, ArrayList uses dynamic resizing while LinkedList uses doubly-linked nodes; NullPointerException occurs when dereferencing null. Time complexity: O(n log n) vs O(n^2).';
+  const normDsa = normalizeSpeechText(dsaText, 'en');
+  assert.ok(normDsa.includes('Array List') && normDsa.includes('Linked List'));
+  assert.ok(normDsa.includes('Null Pointer Exception'));
+  assert.ok(normDsa.includes('O of n log n') && normDsa.includes('O of n squared'));
+
+  // 5. Long response with punctuation and code blocks
+  const longResp = [
+    'First, initialize the HashMap and iterate through the array carefully.',
+    '```java\nMap<Integer, Integer> map = new HashMap<>();\n```',
+    'Second, check if the complement exists in the map; if it does, return the pair of indices immediately.',
+    'Third, always verify edge cases such as empty arrays, duplicate elements, and negative numbers before submitting.'
+  ].join(' ');
+  const chunks = chunkSpeechText(longResp, 'en', 160);
+  assert.ok(chunks.length >= 2, 'Long response should be split into manageable chunks');
+  assert.ok(chunks.every(c => c.text.length <= 160), 'Each chunk should respect maxChars');
+  assert.ok(chunks.some(c => c.text.includes('code snippet omitted')), 'Code block should be omitted cleanly');
+  assert.ok(!chunks.some(c => c.text.includes('new HashMap')), 'Raw code should not be spoken');
+
+  // 6. Voice selection & fallback (including external-service detection)
+  const mockVoices = [
+    { name: 'Microsoft David Desktop - English (United States)', lang: 'en-US', localService: true, default: true },
+    { name: 'Microsoft Heera - English (India)', lang: 'en-IN', localService: true, default: false },
+    { name: 'Google हिन्दी', lang: 'hi-IN', localService: false, default: false }
+  ];
+  const hinglishPick = selectBestVoice(mockVoices, 'hinglish');
+  assert.equal(hinglishPick.voice.lang, 'en-IN', 'Hinglish should prefer en-IN to handle mixed English+Hindi smoothly');
+  assert.equal(hinglishPick.usesExternalService, false);
+
+  const hiPick = selectBestVoice(mockVoices, 'hi');
+  assert.equal(hiPick.voice.lang, 'hi-IN');
+  assert.equal(hiPick.usesExternalService, true, 'Must accurately flag cloud/external browser voices');
+
+  // Fallback when no hi-IN voice is installed (matches this Windows host)
+  const windowsOnlyVoices = mockVoices.filter(v => v.lang !== 'hi-IN');
+  const hiFallback = selectBestVoice(windowsOnlyVoices, 'hi');
+  assert.equal(hiFallback.voice.lang, 'en-IN', 'Should fall back to en-IN when hi-IN is unavailable');
+
+  // Fallback when getVoices() returns empty
+  const emptyFallback = selectBestVoice([], 'hinglish');
+  assert.equal(emptyFallback.voice, null);
+  assert.equal(emptyFallback.langTag, 'en-IN');
+
+  const prosody = getSpeechProsody('hinglish');
+  assert.ok(prosody.rate > 0.8 && prosody.rate <= 1.0);
 });

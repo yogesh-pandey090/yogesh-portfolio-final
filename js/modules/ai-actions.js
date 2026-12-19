@@ -153,6 +153,74 @@ export function validateSafeAction(action) {
 // ==========================================
 // 3. SAFE ACTION DISPATCHER (UI EXECUTION)
 // ==========================================
+export const MAX_TOOL_CALLS_PER_RESPONSE = 1;
+
+export const CONFIRMATION_REQUIRED_ACTIONS = Object.freeze(new Set([
+  SAFE_ACTION_TYPES.OPEN_EXTERNAL_PROFILE,
+  SAFE_ACTION_TYPES.DOWNLOAD_RESUME,
+  SAFE_ACTION_TYPES.TRIGGER_METRICS_REFRESH
+]));
+
+export function requiresActionConfirmation(action) {
+  return Boolean(action && CONFIRMATION_REQUIRED_ACTIONS.has(action.type));
+}
+
+export function describeSafeAction(action) {
+  const v = validateSafeAction(action);
+  if (!v.valid) return 'Unsupported action';
+  const s = v.sanitized;
+  switch (s.type) {
+    case SAFE_ACTION_TYPES.NAVIGATE_SECTION:
+      return `Navigate to #${s.target} section`;
+    case SAFE_ACTION_TYPES.FILTER_PROJECTS:
+      return `Filter projects by "${s.category}"`;
+    case SAFE_ACTION_TYPES.OPEN_CASE_STUDY:
+      return `Open case study "${s.projectId}"`;
+    case SAFE_ACTION_TYPES.OPEN_CERTIFICATE:
+      return `Open certificate "${s.certName}"`;
+    case SAFE_ACTION_TYPES.DOWNLOAD_RESUME:
+      return 'Open / download resume PDF';
+    case SAFE_ACTION_TYPES.OPEN_EXTERNAL_PROFILE:
+      return `Open external ${s.platform} profile (${s.url})`;
+    case SAFE_ACTION_TYPES.TRIGGER_METRICS_REFRESH:
+      return 'Refresh live coding metrics';
+    case SAFE_ACTION_TYPES.SCROLL_TO_TOP:
+      return 'Scroll to top of page';
+    default:
+      return 'Safe portfolio action';
+  }
+}
+
+export function executeActionWithTimeout(action, timeoutMs = 3000) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      resolve({
+        success: false,
+        error: 'Action execution timed out',
+        userFriendlyMessage: 'Action timed out before completing.'
+      });
+    }, timeoutMs);
+
+    try {
+      const result = dispatchSafeAction(action);
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve(result);
+      }
+    } catch (err) {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve({ success: false, error: err?.message || 'Action execution error' });
+      }
+    }
+  });
+}
+
 export function dispatchSafeAction(action) {
   const validation = validateSafeAction(action);
 

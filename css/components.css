@@ -285,15 +285,23 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-regular);
   border-radius: var(--radius-lg);
-  width: 100%;
-  max-width: 820px;
+  width: min(100%, 820px);
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   box-shadow: var(--shadow-xl);
   transform: translateY(20px) scale(0.97);
   transition: transform var(--transition-normal);
   position: relative;
   z-index: var(--z-modal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-dialog,
+  .modal-close-btn {
+    transition: none !important;
+  }
 }
 
 .modal-backdrop.active .modal-dialog {

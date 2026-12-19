@@ -59,22 +59,64 @@ const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+  'Permissions-Policy': 'camera=(), microphone=(self), geolocation=()'
 };
 
 function wrapResponse(nodeRes) {
   let statusCode = 200;
+  const extraHeaders = { ...SECURITY_HEADERS };
+  let headersSent = false;
+
+  const ensureHeaders = (defaultContentType) => {
+    if (headersSent || nodeRes.headersSent) return;
+    headersSent = true;
+    const finalHeaders = { ...extraHeaders };
+    if (defaultContentType && !Object.keys(finalHeaders).some(k => k.toLowerCase() === 'content-type')) {
+      finalHeaders['Content-Type'] = defaultContentType;
+    }
+    nodeRes.writeHead(statusCode, finalHeaders);
+  };
+
   return {
     status(code) {
       statusCode = code;
       return this;
     },
+    setHeader(name, value) {
+      extraHeaders[name] = value;
+      return this;
+    },
+    flushHeaders() {
+      ensureHeaders(null);
+    },
+    write(chunk) {
+      ensureHeaders('text/event-stream; charset=utf-8');
+      return nodeRes.write(chunk);
+    },
+    on(eventName, listener) {
+      nodeRes.on(eventName, listener);
+      return this;
+    },
+    off(eventName, listener) {
+      nodeRes.off(eventName, listener);
+      return this;
+    },
+    get writableEnded() {
+      return nodeRes.writableEnded;
+    },
+    end(chunk) {
+      ensureHeaders(null);
+      nodeRes.end(chunk);
+      return this;
+    },
     json(payload) {
-      nodeRes.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8', ...SECURITY_HEADERS });
+      extraHeaders['Content-Type'] = 'application/json; charset=utf-8';
+      ensureHeaders(null);
       nodeRes.end(JSON.stringify(payload));
     },
     send(text) {
-      nodeRes.writeHead(statusCode, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      extraHeaders['Content-Type'] = 'text/plain; charset=utf-8';
+      ensureHeaders(null);
       nodeRes.end(String(text));
     }
   };

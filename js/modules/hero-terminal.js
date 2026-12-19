@@ -392,7 +392,7 @@ async function processCommand(cmd, container, switchToJava) {
   • contact      - Direct email, phone & LinkedIn
   • resume       - Open verified resume PDF
   • java         - Switch to real Java 21 Playground
-  • ai           - Launch Ask Yogesh AI Assistant
+  • ai           - Launch Ask Yogi AI Assistant
   • open <sec>   - Scroll to section (projects, skills, contact...)
   • date | clear - Timestamp or clear terminal`;
       break;
@@ -471,7 +471,7 @@ GitHub:   ${socials.github}`;
 
     case 'ai':
       document.getElementById('ai-chat-window')?.classList.add('active');
-      outputText = `Launching Ask Yogesh AI Assistant...`;
+      outputText = `Launching Ask Yogi AI Assistant...`;
       break;
 
     case 'sudo':
@@ -499,10 +499,88 @@ function initJavaPlayground() {
   const runBtn = document.getElementById('btn-java-run');
   const resetBtn = document.getElementById('btn-java-reset');
   const clearBtn = document.getElementById('btn-java-clear');
+  const fullscreenBtn = document.getElementById('btn-java-fullscreen');
+  const terminalCard = document.getElementById('java-terminal-card') || editorEl?.closest('.terminal-card');
   const statusEl = document.getElementById('java-status-badge');
   const outputEl = document.getElementById('java-output-body');
 
   if (!editorEl || !highlightEl || !gutterEl || !runBtn || !outputEl) return;
+
+  let isFullscreen = false;
+  let savedScrollY = 0;
+
+  function updateFullscreenUi(active) {
+    isFullscreen = active;
+    if (terminalCard) {
+      terminalCard.classList.toggle('java-workspace-fullscreen', active);
+    }
+    document.documentElement.classList.toggle('java-fullscreen-active', active);
+    document.body.classList.toggle('java-fullscreen-active', active);
+    if (fullscreenBtn) {
+      fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      fullscreenBtn.setAttribute('aria-label', active ? 'Exit fullscreen Java workspace' : 'Enter fullscreen Java workspace');
+      fullscreenBtn.title = active ? 'Exit Fullscreen (Esc)' : 'Fullscreen workspace (Esc to exit)';
+      fullscreenBtn.textContent = active ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+    }
+    requestAnimationFrame(() => syncScroll());
+  }
+
+  async function enterFullscreen() {
+    if (isFullscreen) return;
+    savedScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    updateFullscreenUi(true);
+    try {
+      if (terminalCard && typeof terminalCard.requestFullscreen === 'function' && !document.fullscreenElement) {
+        await terminalCard.requestFullscreen();
+      }
+    } catch {
+      // Graceful fallback to CSS fixed-viewport fullscreen overlay
+    }
+    editorEl.focus();
+  }
+
+  async function exitFullscreen() {
+    if (!isFullscreen && !document.fullscreenElement) return;
+    updateFullscreenUi(false);
+    try {
+      if (document.fullscreenElement === terminalCard && typeof document.exitFullscreen === 'function') {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore if already exited
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+  }
+
+  function toggleFullscreen() {
+    if (isFullscreen) exitFullscreen();
+    else enterFullscreen();
+  }
+
+  fullscreenBtn?.addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isFullscreen) {
+      e.preventDefault();
+      exitFullscreen();
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (isFullscreen && document.fullscreenElement !== terminalCard) {
+      exitFullscreen();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (isFullscreen) syncScroll();
+  });
+  window.addEventListener('orientationchange', () => {
+    if (isFullscreen) setTimeout(syncScroll, 60);
+  });
 
   function syncEditor() {
     const code = editorEl.value;

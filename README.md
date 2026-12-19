@@ -20,7 +20,7 @@
   - **GeeksforGeeks**: Transparent verification status.
   - LocalStorage caching with Stale-While-Revalidate (SWR) and manual "Refresh Metrics" trigger.
 - **Signature Projects & Case Study Modal**: Featured projects with deep-dive modals detailing Problem, Architecture, Tech Stack, Challenges, and Key Learnings.
-- **Ask Yogesh AI Assistant**: Floating AI orb and mobile bottom sheet with factual local RAG knowledge base and serverless `/api/chat` hook.
+- **Ask Yogi AI Assistant**: Floating AI orb and mobile bottom sheet with factual local RAG knowledge base and serverless `/api/chat` hook.
 - **Motion Design System**: GPU-accelerated scroll reveals, desktop-only custom cursor with hover magnetics, and ticker animations with strict `prefers-reduced-motion` compliance.
 
 ---
@@ -55,7 +55,7 @@ yogesh-portfolio/
 │   │   ├── hero-terminal.js    # Interactive Developer Terminal Engine
 │   │   ├── projects.js         # Featured Projects & Case Study Modal Engine
 │   │   ├── dashboard.js        # Proof of Work Dashboard Synchronizer
-│   │   ├── ai-assistant.js     # Ask Yogesh AI Reasoning Engine
+│   │   ├── ai-assistant.js     # Ask Yogi AI Reasoning Engine
 │   │   ├── contact.js          # Form Validation & Copy-to-Clipboard Utilities
 │   │   └── cert-modal.js       # Credentials Preview Modal
 │   └── main.js                 # Master Application Bootstrapper
@@ -76,7 +76,7 @@ The frontend is built with pure Vanilla HTML5, CSS3, and ES6+ Modules with zero 
 If deploying to Vercel or Netlify, the serverless endpoints in `/api/` (`chat.js`, `leetcode.js`, `codeforces.js`, `codolio.js`, `github-activity.js`, `devlog.js`, `sync.js`, `snapshots.js`, `health.js`) will automatically activate.
 
 Configure the following environment variables in your Vercel dashboard:
-- `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`): Enables live LLM answers in Ask Yogesh AI (`/api/chat`).
+- `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`): Enables live LLM answers in Ask Yogi AI (`/api/chat`).
 - `GEMINI_MODEL`: Optional override (defaults to `gemini-2.0-flash`).
 - `ADMIN_SECRET`: Bearer token protecting Create / Edit / Delete in the Daily Development Tracker (`/api/devlog`).
 - `KV_REST_API_URL` & `KV_REST_API_TOKEN` (Upstash / Vercel KV REST): Persistent serverless storage for daily logs and historical snapshots.
