@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Yogesh Raj | Software Engineer & AI/ML Developer</title>
+  <meta name="title" content="Yogesh Raj | Software Engineer & AI/ML Developer">
+  <meta name="description"
+    content="Yogesh Raj is a Software Engineer and AI & ML Developer specializing in Java Data Structures & Algorithms, Machine Learning, and Full-Stack Web Development at Parul University.">
+  <meta name="keywords"
+    content="Yogesh Raj, Software Engineer, AI ML Developer, Java DSA, Parul University, Machine Learning, Full Stack Developer, LeetCode Java, Web Developer Portfolio">
+  <meta name="author" content="Yogesh Raj">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yogesh-pandey090.github.io/yogesh-portfolio/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#07080f">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yogesh-pandey090.github.io/yogesh-portfolio/">
+  <meta property="og:title" content="Yogesh Raj | Software Engineer & AI/ML Developer">
+  <meta property="og:description"
+    content="Personal portfolio of Yogesh Raj — Java DSA Problem Solver, AI/ML Developer, and Full-Stack Engineer at Parul University.">
+  <meta property="og:image" content="yogeshh.jpeg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://yogesh-pandey090.github.io/yogesh-portfolio/">
+  <meta property="twitter:title" content="Yogesh Raj | Software Engineer & AI/ML Developer">
+  <meta property="twitter:description"
+    content="Personal portfolio of Yogesh Raj — Java DSA Problem Solver, AI/ML Developer, and Full-Stack Engineer.">
+  <meta property="twitter:image" content="yogeshh.jpeg">
+
+  <!-- Google Fonts Preconnect & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Parallel Stylesheets (eliminates @import waterfall) & Three.js Preload -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/ai-assistant.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+
+  <!-- Structured Data Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yogesh Raj",
+    "alternateName": "Yogesh Pandey",
+    "url": "https://yogesh-pandey090.github.io/yogesh-portfolio/",
+    "image": "https://yogesh-pandey090.github.io/yogesh-portfolio/yogeshh.jpeg",
+    "jobTitle": "Software Engineer & AI/ML Developer",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "Parul University"
+    },
+    "alumniOf": "Parul University",
+    "knowsAbout": [
+      "Java",
+      "Data Structures and Algorithms",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Python",
+      "JavaScript",
+      "MySQL",
+      "Full Stack Web Development"
+    ],
+    "sameAs": [
+      "https://github.com/yogesh-pandey090",
+      "https://www.linkedin.com/in/yogesh090/",
+      "https://leetcode.com/u/Yogesh_090/",
+      "https://www.hackerrank.com/profile/yp673179"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Top Scroll Progress Light Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Cinematic Intro Preloader (1.85s + Skip) -->
+  <div class="app-loader" id="app-loader" role="dialog" aria-label="Portfolio intro animation">
+    <canvas id="intro-grid-canvas" class="intro-grid-canvas" aria-hidden="true"></canvas>
+    <div class="intro-identity">
+      <div class="intro-terminal-boot" aria-hidden="true">
+        <div class="boot-line" style="--bi:0">&gt; initializing yr-command-center.sh...</div>
+        <div class="boot-line" style="--bi:1">&gt; mounting 3d-webgl-stage &amp; grid-matrix...</div>
+        <div class="boot-line" style="--bi:2">&gt; status: READY [Java · AI/ML · Full-Stack]</div>
+      </div>
+      <div class="loader-monogram">&lt;YR /&gt;</div>
+      <div class="intro-name">YOGESH RAJ</div>
+      <div class="intro-sub">SOFTWARE ENGINEER · AI &amp; ML</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-progress"></div>
+      </div>
+    </div>
+    <button type="button" class="btn-skip-intro" id="btn-skip-intro" aria-label="Skip intro animation">Skip Intro →</button>
+  </div>
+
+  <!-- Background Ambient Atmosphere (Complete CSS Fallback) -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-ambient-glow bg-ambient-glow-1"></div>
+    <div class="bg-ambient-glow bg-ambient-glow-2"></div>
+    <div class="bg-grid-layer"></div>
+  </div>
+
+  <!-- Signature Architectural Square Grid & Light-Trail Stage -->
+  <canvas id="grid-stage" class="grid-stage" aria-hidden="true"></canvas>
+
+  <!-- Single Shared Lazy-Loaded 3D WebGL Stage -->
+  <canvas id="webgl-stage" class="webgl-stage" aria-hidden="true"></canvas>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo" aria-label="Yogesh Raj Homepage">
+          <span class="nav-logo-monogram">YR</span>
+          <span>yogesh.dev</span>
+        </a>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#coding" class="nav-link">Proof of Work</a></li>
+          <li><a href="#journey" class="nav-link">Journey</a></li>
+          <li><a href="#certifications" class="nav-link">Credentials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline btn-sm btn-3d-toggle" id="btn-toggle-3d-motion" aria-pressed="false" title="Toggle continuous 3D motion">
+            <span class="btn-icon">◈</span> <span id="label-3d-motion">3D Motion</span>
+          </button>
+          <a href="new_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" download>
+            <span class="btn-icon">↓</span> Resume
+          </a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container-wide">
+        <div class="hero-grid">
+
+          <!-- Hero Text Column -->
+          <div class="hero-text-col reveal-init">
+            <div class="hero-eyebrow-wrap">
+              <span class="hero-eyebrow-text">HELLO!</span>
+              <span class="hero-eyebrow-swoosh" aria-hidden="true"></span>
+            </div>
+
+            <div class="hero-status-pill">
+              <span class="pulse-dot pulse-dot-emerald"></span>
+              <span>OPEN TO SOFTWARE ENGINEERING & SDE INTERNSHIPS</span>
+            </div>
+
+            <h1 class="hero-name-title" aria-label="Yogesh Raj">
+              <span class="kinetic-word"><span class="kinetic-char" style="--ci:0">Y</span><span class="kinetic-char" style="--ci:1">O</span><span class="kinetic-char" style="--ci:2">G</span><span class="kinetic-char" style="--ci:3">E</span><span class="kinetic-char" style="--ci:4">S</span><span class="kinetic-char" style="--ci:5">H</span></span>
+              <span class="kinetic-word shimmer-word"><span class="kinetic-char shimmer-text" style="--ci:6">R</span><span class="kinetic-char shimmer-text" style="--ci:7">A</span><span class="kinetic-char shimmer-text" style="--ci:8">J</span></span>
+            </h1>
+
+            <div class="hero-role-wrapper" aria-label="I build as a Software Engineer">
+              <span>I build as a </span>
+              <span class="hero-role-dynamic" id="hero-typed-role">Software Engineer</span>
+              <span class="hero-typing-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-bio">
+              Computer Science student (AI & ML) at Parul University. Engineering reliable web applications, developing
+              machine learning tools, and solving complex algorithmic challenges with <strong>Java DSA</strong>.
+            </p>
+
+            <div class="hero-meta-strip" aria-label="Quick profile metadata">
+              <div class="hero-meta-item"><span aria-hidden="true">📍</span> Vadodara, Gujarat, India</div>
+              <div class="hero-meta-item"><span aria-hidden="true">🎓</span> B.Tech CSE (AI &amp; ML) · Class of 2028</div>
+              <div class="hero-meta-item"><span aria-hidden="true">✉️</span> yp673179@gmail.com</div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary">
+                <span class="btn-icon">◈</span> Explore My Work
+              </a>
+              <a href="new_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" download>
+                <span class="btn-icon">↓</span> Download Resume
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <span class="btn-icon">✉</span> Contact Me
+              </a>
+            </div>
+
+            <div class="hero-social-strip">
+              <span
+                style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Connect:</span>
+              <a href="https://github.com/yogesh-pandey090" target="_blank" rel="noopener noreferrer"
+                class="social-pill" aria-label="GitHub Profile">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/yogesh090/" target="_blank" rel="noopener noreferrer"
+                class="social-pill" aria-label="LinkedIn Profile">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://leetcode.com/u/Yogesh_090/" target="_blank" rel="noopener noreferrer" class="social-pill"
+                aria-label="LeetCode Profile">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+                </svg>
+                LeetCode
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual: Dual-Rim Studio Portrait + Interactive Terminal & Code Switcher -->
+          <div class="hero-visual reveal-init reveal-delay-2">
+            <div class="hero-stage-stack">
+              <div class="hero-portrait-stage tilt-3d" data-tilt-max="6">
+                <div class="hero-portrait-rim-left" aria-hidden="true"></div>
+                <div class="hero-portrait-rim-right" aria-hidden="true"></div>
+                <div class="hero-portrait-frame">
+                  <img src="assets/hero-portrait.jpg" alt="Yogesh Raj — Software Engineer & AI/ML Developer" class="hero-portrait-img" width="544" height="608" fetchpriority="high">
+                </div>
+                <div class="hero-portrait-hud-tag">
+                  <span class="pulse-dot pulse-dot-emerald"></span>
+                  <span>B.Tech CSE (AI &amp; ML) · 2028</span>
+                </div>
+              </div>
+
+              <div class="terminal-card tilt-3d" data-tilt-max="4">
+                <div class="terminal-header">
+                <div class="terminal-controls">
+                  <span class="terminal-dot dot-red"></span>
+                  <span class="terminal-dot dot-yellow"></span>
+                  <span class="terminal-dot dot-green"></span>
+                </div>
+                <div class="terminal-title">
+                  <span>yr-cli v2.6.0 ~ bash</span>
+                </div>
+                <div class="terminal-view-tabs">
+                  <button class="term-tab-btn active" id="tab-term-cli">CLI</button>
+                  <button class="term-tab-btn" id="tab-term-code">Java Code</button>
+                </div>
+              </div>
+
+              <!-- Terminal CLI View -->
+              <div class="terminal-body" id="terminal-body">
+                <div class="term-output" style="color: var(--accent-amber-light);">
+                  Welcome to Yogesh Raj's interactive engineering shell.<br>
+                  Type <span class="badge badge-amber" style="padding: 1px 5px; font-size: 10px;">help</span> to see
+                  available commands or explore work below.
+                </div>
+                <div class="term-prompt-line">
+                  <span class="term-user">yogesh@workstation</span>:<span class="term-path">~</span><span
+                    class="term-symbol">$</span>
+                  <input type="text" class="term-input" id="terminal-input"
+                    placeholder="type 'help', 'about', 'projects', 'github', 'java'..." autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+
+              <!-- Interactive Java Playground View -->
+              <div class="term-code-view java-playground" id="terminal-code-view">
+                <div class="java-toolbar">
+                  <div class="java-toolbar-left">
+                    <label for="java-example-select" class="sr-only">Java Example</label>
+                    <select id="java-example-select" class="java-select" aria-label="Choose Java starter example">
+                      <option value="hello">1. Hello World</option>
+                      <option value="variables">2. Variables &amp; Types</option>
+                      <option value="ifelse">3. If-Else</option>
+                      <option value="loops">4. Loops</option>
+                      <option value="methods">5. Methods</option>
+                      <option value="arrays">6. Arrays</option>
+                      <option value="oop">7. OOP Classes</option>
+                      <option value="arraylist">8. ArrayList</option>
+                      <option value="hashmap">9. HashMap</option>
+                      <option value="dsa">10. DSA: Two Sum</option>
+                    </select>
+                  </div>
+                  <div class="java-toolbar-actions">
+                    <button type="button" class="java-btn java-btn-run" id="btn-java-run" title="Compile &amp; Run (Ctrl+Enter)">▶ Run</button>
+                    <button type="button" class="java-btn" id="btn-java-reset" title="Reset to example">↺ Reset</button>
+                    <button type="button" class="java-btn" id="btn-java-clear" title="Clear output">Clear</button>
+                  </div>
+                </div>
+
+                <div class="java-editor-wrap">
+                  <div class="java-gutter" id="java-line-numbers" aria-hidden="true">1</div>
+                  <div class="java-editor-stack">
+                    <pre class="java-highlight" id="java-highlight" aria-hidden="true"></pre>
+                    <textarea id="java-editor" class="java-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Java Source Code Editor"></textarea>
+                  </div>
+                </div>
+
+                <div class="java-stdin-bar">
+                  <label for="java-stdin" class="java-stdin-label">STDIN</label>
+                  <input type="text" id="java-stdin" class="java-stdin-input" placeholder="Optional Scanner input (e.g. 42 Yogesh)..." autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="java-output-panel" id="java-output-panel">
+                  <div class="java-output-header">
+                    <span class="java-output-title">OUTPUT</span>
+                    <span class="java-status-badge" id="java-status-badge">READY</span>
+                  </div>
+                  <pre class="java-output-body" id="java-output-body">Press ▶ Run (or Ctrl+Enter) to compile &amp; execute real Java 21 code.</pre>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About section">
+          <span>Explore Profile</span>
+          <span class="hero-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header text-left">
+          <span class="section-tag">ENGINEER PROFILE</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Dedicated to mastering core computing fundamentals, algorithmic efficiency, and
+            building scalable software systems.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual-column reveal-init">
+            <div class="about-photo-card">
+              <div class="about-photo-wrapper">
+                <img src="yogeshh.jpeg" alt="Yogesh Raj - Software Engineer" class="about-photo-img" width="1024" height="1280" loading="lazy">
+              </div>
+              <div class="about-badge-floating">
+                <div class="about-badge-stat">
+                  <span class="about-badge-val">5th Sem</span>
+                  <span class="about-badge-lbl">Parul University</span>
+                </div>
+                <div class="about-badge-stat">
+                  <span class="about-badge-val">6.62</span>
+                  <span class="about-badge-lbl">B.Tech CGPA</span>
+                </div>
+                <div class="about-badge-stat">
+                  <span class="about-badge-val">131</span>
+                  <span class="about-badge-lbl">DSA Solved</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-narrative reveal-init reveal-delay-1">
+            <p class="about-para">
+              I am an undergraduate in <strong>Computer Science Engineering specializing in Artificial Intelligence and
+                Machine Learning</strong> at Parul University, Vadodara. My engineering philosophy centers on strong
+              foundational principles: mastering data structures, writing clean maintainable code, and transforming
+              machine learning theory into production-ready web tools.
+            </p>
+            <p class="about-para">
+              My primary problem-solving language is <strong>Java</strong>, where I actively tackle Data Structures &
+              Algorithms challenges on LeetCode. Concurrently, I build practical machine learning applications in
+              Python—such as our <strong>AI Resume Analyzer</strong>—and design responsive full-stack platforms with
+              MySQL and Flask backends.
+            </p>
+
+            <!-- Live "Currently" Telemetry Strip -->
+            <div class="currently-box">
+              <div class="currently-header">
+                <span class="currently-title">
+                  <span class="pulse-dot pulse-dot-emerald"></span> Currently Telemetry
+                </span>
+                <span class="badge badge-amber">Live 2026</span>
+              </div>
+              <div class="currently-grid">
+                <div class="currently-item">
+                  <div class="currently-item-label">🧠 Learning:</div>
+                  <div class="currently-item-desc">Advanced DSA (Trees, DP) & Scalable Backend Architectures</div>
+                </div>
+                <div class="currently-item">
+                  <div class="currently-item-label">⚡ Building:</div>
+                  <div class="currently-item-desc">AI-powered resume optimization & student productivity tools</div>
+                </div>
+                <div class="currently-item">
+                  <div class="currently-item-label">🎯 Solving:</div>
+                  <div class="currently-item-desc">Daily LeetCode & competitive programming problems in Java</div>
+                </div>
+                <div class="currently-item">
+                  <div class="currently-item-label">🚀 Targeting:</div>
+                  <div class="currently-item-desc">Software Engineer & SDE Internship opportunities (Graduation 2028)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education-section" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ACADEMIC PATHWAY</span>
+          <h2 class="section-title">Education & Foundation</h2>
+          <p class="section-subtitle">A timeline of formal computer science training and academic milestones.</p>
+        </div>
+
+        <div class="timeline-stream">
+
+          <div class="timeline-node reveal-init">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <div>
+                  <h3 class="timeline-node-title">B.Tech Computer Science Engineering (AI & ML)</h3>
+                  <div class="timeline-node-inst">Parul University, Vadodara, Gujarat</div>
+                </div>
+                <span class="badge badge-amber">2024 – 2028</span>
+              </div>
+              <p class="timeline-node-body">
+                Pursuing comprehensive undergraduate coursework with dedicated specialization in Artificial
+                Intelligence, Machine Learning algorithms, Data Structures, OOP, and Database Systems.
+              </p>
+              <div class="timeline-node-metrics">
+                <span class="badge badge-muted">5th Semester</span>
+                <span class="badge badge-muted">CGPA: 6.62</span>
+                <span class="badge badge-muted">AI & ML Specialization</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-node reveal-init reveal-delay-1">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <div>
+                  <h3 class="timeline-node-title">Higher Secondary Education (Class XII)</h3>
+                  <div class="timeline-node-inst">Senior Secondary Curriculum (Science & Mathematics)</div>
+                </div>
+                <span class="badge badge-muted">Graduated 2024</span>
+              </div>
+              <p class="timeline-node-body">
+                Formed strong foundations in physics, chemistry, and higher mathematics, reinforcing analytical
+                reasoning and problem-solving skills.
+              </p>
+              <div class="timeline-node-metrics">
+                <span class="badge badge-muted">Score: 64.4%</span>
+                <span class="badge badge-muted">Science & Mathematics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-node reveal-init reveal-delay-2">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <div>
+                  <h3 class="timeline-node-title">Secondary Education (Class X)</h3>
+                  <div class="timeline-node-inst">Secondary School Certificate</div>
+                </div>
+                <span class="badge badge-muted">Graduated 2022</span>
+              </div>
+              <p class="timeline-node-body">
+                Built foundational academic discipline that catalyzed early passion for computing and engineering.
+              </p>
+              <div class="timeline-node-metrics">
+                <span class="badge badge-muted">Score: 65.8%</span>
+              </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <a href="#about" class="hero-scroll-cue" aria-label="Scroll to About section">
+          <span>Explore Profile</span>
+          <span class="hero-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills Section (Categorized Matrix, Zero Fake Bars) -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TECHNICAL ARSENAL</span>
+          <h2 class="section-title">Skills & Capabilities</h2>
+          <p class="section-subtitle">Categorized competencies categorized by practical engineering application rather
+            than arbitrary percentage bars.</p>
+        </div>
+
+        <div class="skills-matrix-grid">
+
+          <!-- Programming Languages -->
+          <div class="skill-category-card reveal-init">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">⌨️</div>
+              <h3 class="skill-cat-title">Programming Languages</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item-row">
+                <span class="skill-item-name">Java</span>
+                <span class="skill-item-focus">Primary DSA & OOP</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Python</span>
+                <span class="skill-item-focus">AI/ML & Automation</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">JavaScript (ES6+)</span>
+                <span class="skill-item-focus">DOM & Web APIs</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">C</span>
+                <span class="skill-item-focus">Core Systems</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">SQL</span>
+                <span class="skill-item-focus">Relational DB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI & Machine Learning -->
+          <div class="skill-category-card reveal-init reveal-delay-1">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">🤖</div>
+              <h3 class="skill-cat-title">AI & Machine Learning</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item-row">
+                <span class="skill-item-name">Python ML</span>
+                <span class="skill-item-focus">Model Pipelines</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">NumPy & Pandas</span>
+                <span class="skill-item-focus">Data Vectors</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Scikit-Learn</span>
+                <span class="skill-item-focus">Classification</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">ATS Parsing</span>
+                <span class="skill-item-focus">NLP Heuristics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Technologies -->
+          <div class="skill-category-card reveal-init reveal-delay-2">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">🌐</div>
+              <h3 class="skill-cat-title">Web Technologies</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item-row">
+                <span class="skill-item-name">HTML5 & CSS3</span>
+                <span class="skill-item-focus">Modern Layouts</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Flask</span>
+                <span class="skill-item-focus">REST API Backends</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Responsive Design</span>
+                <span class="skill-item-focus">Mobile First</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">RESTful APIs</span>
+                <span class="skill-item-focus">JSON Integration</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend & Enterprise -->
+          <div class="skill-category-card reveal-init reveal-delay-3">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">⚡</div>
+              <h3 class="skill-cat-title">Backend & Enterprise</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item-row">
+                <span class="skill-item-name">Java OOP</span>
+                <span class="skill-item-focus">Core Architecture</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Spring Boot</span>
+                <span class="skill-item-focus">REST APIs (Learning)</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Relational Schema</span>
+                <span class="skill-item-focus">ACID & Storage</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">REST APIs</span>
+                <span class="skill-item-focus">Endpoint Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools & Databases -->
+          <div class="skill-category-card reveal-init reveal-delay-4">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">🛠️</div>
+              <h3 class="skill-cat-title">Tools & Databases</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item-row">
+                <span class="skill-item-name">MySQL</span>
+                <span class="skill-item-focus">Relational DB</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Git & GitHub</span>
+                <span class="skill-item-focus">Version Control</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">VS Code</span>
+                <span class="skill-item-focus">Dev Environment</span>
+              </div>
+              <div class="skill-item-row">
+                <span class="skill-item-name">Postman</span>
+                <span class="skill-item-focus">API Verification</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Computing Concepts -->
+          <div class="skill-category-card reveal-init" style="grid-column: 1 / -1;">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon">🧠</div>
+              <h3 class="skill-cat-title">Core Engineering Foundations</h3>
+            </div>
+            <div class="tech-tag-list" style="padding-top: var(--space-2);">
+              <span class="tech-tag">Data Structures & Algorithms</span>
+              <span class="tech-tag">Object-Oriented Programming (OOP)</span>
+              <span class="tech-tag">Database Management Systems (DBMS)</span>
+              <span class="tech-tag">Algorithmic Problem Solving</span>
+              <span class="tech-tag">Time & Space Complexity Analysis</span>
+              <span class="tech-tag">Linked Lists & Pointers</span>
+              <span class="tech-tag">Binary Trees & Searching</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ENGINEERED WORK</span>
+          <h2 class="section-title">Signature Projects</h2>
+          <p class="section-subtitle">Real-world applications spanning Machine Learning, full-stack productivity
+            platforms, and interactive software tools.</p>
+        </div>
+
+        <!-- Featured Editorial Projects Container (Injected via JS) -->
+        <div class="projects-editorial-grid" id="featured-projects-container"></div>
+
+        <!-- Secondary Projects Grid Container (Injected via JS) -->
+        <div class="section-header text-left" style="margin-top: var(--space-16); margin-bottom: var(--space-6);">
+          <span class="section-tag">MORE BUILDS</span>
+          <h3 style="font-size: var(--font-size-xl); font-weight: 700;">Utility Tools & Frontend Platforms</h3>
+        </div>
+        <div class="secondary-projects-grid" id="secondary-projects-container"></div>
+      </div>
+    </section>
+
+    <!-- Proof of Work: Unified Coding Dashboard -->
+    <section class="dashboard-section" id="coding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">REAL-TIME TELEMETRY</span>
+          <h2 class="section-title">Proof of Work</h2>
+          <p class="section-subtitle">Live verified metrics pulled directly from public platform profiles — zero
+            fabricated numbers.</p>
+        </div>
+
+        <!-- Telemetry Controls Bar -->
+        <div class="telemetry-controls-bar reveal-init">
+          <div class="telemetry-status-indicator">
+            <span class="pulse-dot pulse-dot-emerald"></span>
+            <span id="dashboard-last-sync">Live verified metrics active</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh-dashboard">
+            <span class="btn-icon">🔄</span> Refresh Metrics
+          </button>
+        </div>
+
+        <!-- Platform Cards Grid -->
+        <div class="dashboard-cards-grid">
+
+          <!-- LeetCode Card -->
+          <div class="dash-metric-card reveal-init">
+            <div>
+              <div class="dash-platform-header">
+                <div class="dash-platform-brand">
+                  <span style="color: #ffa116;">🧮</span> LeetCode
+                  <span id="lc-status-badge"><span class="badge badge-muted">◇ SNAPSHOT</span></span>
+                </div>
+                <a href="https://leetcode.com/u/Yogesh_090/" target="_blank" rel="noopener noreferrer"
+                  class="badge badge-amber">@Yogesh_090 ↗</a>
+              </div>
+              <div class="dash-stat-big" id="lc-stat-total">131</div>
+              <div class="dash-stat-label">Problems Solved (<span id="lc-stat-java"
+                  style="color: var(--accent-amber);">Primary Language: Java</span>)</div>
+            </div>
+
+            <div class="dash-stat-breakdown">
+              <div class="breakdown-item">
+                <span class="breakdown-val easy" id="lc-stat-easy">—</span>
+                <span class="breakdown-lbl">Easy</span>
+              </div>
+              <div class="breakdown-item">
+                <span class="breakdown-val medium" id="lc-stat-medium">—</span>
+                <span class="breakdown-lbl">Medium</span>
+              </div>
+              <div class="breakdown-item">
+                <span class="breakdown-val hard" id="lc-stat-hard">—</span>
+                <span class="breakdown-lbl">Hard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Card -->
+          <div class="dash-metric-card reveal-init reveal-delay-1">
+            <div>
+              <div class="dash-platform-header">
+                <div class="dash-platform-brand">
+                  <span>🐙</span> GitHub
+                  <span id="gh-status-badge"><span class="badge badge-muted">◇ SNAPSHOT</span></span>
+                </div>
+                <a href="https://github.com/yogesh-pandey090" target="_blank" rel="noopener noreferrer"
+                  class="badge badge-blue">@yogesh-pandey090 ↗</a>
+              </div>
+              <div class="dash-stat-big" id="gh-stat-repos" data-target-count="22">22</div>
+              <div class="dash-stat-label">Public Repositories on GitHub</div>
+            </div>
+
+            <div class="dash-stat-breakdown">
+              <div class="breakdown-item">
+                <span class="breakdown-val" style="color: var(--accent-blue);" id="gh-stat-followers">1</span>
+                <span class="breakdown-lbl">Follower</span>
+              </div>
+              <div class="breakdown-item">
+                <span class="breakdown-val" style="color: var(--accent-emerald);">Active</span>
+                <span class="breakdown-lbl">Pushes</span>
+              </div>
+              <div class="breakdown-item">
+                <span class="breakdown-val" style="color: var(--accent-amber);">Java / Py</span>
+                <span class="breakdown-lbl">Primary</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HackerRank, GFG & CodeChef Card -->
+          <div class="dash-metric-card reveal-init reveal-delay-2">
+            <div>
+              <div class="dash-platform-header">
+                <div class="dash-platform-brand">
+                  <span style="color: #2ec866;">⭐</span> HackerRank & Track
+                  <span id="hr-status-badge"><span class="badge badge-muted">◇ SNAPSHOT</span></span>
+                </div>
+                <a href="https://www.hackerrank.com/profile/yp673179" target="_blank" rel="noopener noreferrer"
+                  class="badge badge-emerald">@yp673179 ↗</a>
+              </div>
+              <div class="dash-stat-big" style="font-size: 1.8rem; line-height: 1.2;">Java Badge</div>
+              <div class="dash-stat-label">Language Proficiency Verified on HackerRank</div>
+            </div>
+
+            <div class="dash-stat-breakdown" style="grid-template-columns: repeat(3, 1fr);">
+              <div class="breakdown-item">
+                <span class="breakdown-val" style="color: var(--accent-emerald);">Verified</span>
+                <span class="breakdown-lbl">HackerRank</span>
+              </div>
+              <div class="breakdown-item">
+                <a href="https://www.geeksforgeeks.org/user/yogesh090" target="_blank" rel="noopener noreferrer"
+                  style="color: var(--accent-amber); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
+                  GFG Profile ↗
+                </a>
+                <span class="breakdown-lbl">GeeksforGeeks</span>
+              </div>
+              <div class="breakdown-item">
+                <a href="https://www.codechef.com/users/yuvii_debugs09" target="_blank" rel="noopener noreferrer"
+                  style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
+                  CodeChef ↗
+                </a>
+                <span class="breakdown-lbl">Competitive</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Activity Feed & Commit Heatmap Subgrid -->
+        <div class="dashboard-subgrid">
+
+          <!-- Recent LeetCode Solved Feed -->
+          <div class="dash-activity-panel reveal-init">
+            <div class="dash-panel-title">
+              <span>Recent DSA Submissions</span>
+              <span class="badge badge-muted">LeetCode Java</span>
+            </div>
+            <div class="recent-solved-list" id="recent-submissions-feed">
+              <div class="solved-item-row">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span class="badge badge-emerald">Easy</span>
+                  <span class="solved-item-title">Reverse Linked List</span>
+                </div>
+                <span class="solved-item-time">Solved in Java</span>
+              </div>
+              <div class="solved-item-row">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span class="badge badge-emerald">Easy</span>
+                  <span class="solved-item-title">Merge Two Sorted Lists</span>
+                </div>
+                <span class="solved-item-time">Solved in Java</span>
+              </div>
+              <div class="solved-item-row">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span class="badge badge-amber">Medium</span>
+                  <span class="solved-item-title">Odd Even Linked List</span>
+                </div>
+                <span class="solved-item-time">Solved in Java</span>
+              </div>
+              <div class="solved-item-row">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span class="badge badge-amber">Medium</span>
+                  <span class="solved-item-title">Partition List</span>
+                </div>
+                <span class="solved-item-time">Solved in Java</span>
+              </div>
+              <div class="solved-item-row">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span class="badge badge-emerald">Easy</span>
+                  <span class="solved-item-title">Palindrome Linked List</span>
+                </div>
+                <span class="solved-item-time">Solved in Java</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Activity Heatmap -->
+          <div class="dash-activity-panel reveal-init reveal-delay-1">
+            <div class="dash-panel-title">
+              <span>Repository Development Cadence</span>
+              <span class="badge badge-muted">26-Week Commit Cycles</span>
+            </div>
+            <div class="github-heatmap-container">
+              <div class="heatmap-grid" id="github-heatmap-grid"></div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+                <span>Less</span>
+                <div style="display: flex; gap: 3px;">
+                  <span class="heatmap-cell" style="width: 10px; height: 10px;"></span>
+                  <span class="heatmap-cell lvl-1" style="width: 10px; height: 10px;"></span>
+                  <span class="heatmap-cell lvl-2" style="width: 10px; height: 10px;"></span>
+                  <span class="heatmap-cell lvl-3" style="width: 10px; height: 10px;"></span>
+                  <span class="heatmap-cell lvl-4" style="width: 10px; height: 10px;"></span>
+                </div>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Complete Daily Development Tracker, GitHub Activity & Progress Analytics -->
+        <div class="dash-activity-panel dev-tracker-panel reveal-init" id="dev-tracker-root" style="margin-top: var(--space-6);"></div>
+
+        <!-- Codolio Public Profile Integration -->
+        <div class="dash-activity-panel codolio-panel reveal-init" id="codolio-panel" style="margin-top: var(--space-6);"></div>
+
+      </div>
+    </section>
+
+    <!-- Developer Journey Section -->
+    <section class="education-section" id="journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ENGINEERING MILESTONES</span>
+          <h2 class="section-title">Developer Journey</h2>
+          <p class="section-subtitle">The iterative progression from foundational coding to competitive problem solving
+            and machine learning engineering.</p>
+        </div>
+
+        <div class="timeline-stream">
+          <div class="timeline-node reveal-init">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <h3 class="timeline-node-title">Foundations & First Principles</h3>
+                <span class="badge badge-muted">2024</span>
+              </div>
+              <p class="timeline-node-body">Enrolled at Parul University in B.Tech CSE (AI & ML). Mastered procedural C,
+                memory concepts, and foundational algorithms.</p>
+            </div>
+          </div>
+
+          <div class="timeline-node reveal-init">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <h3 class="timeline-node-title">Web Platforms & Database Persistence</h3>
+                <span class="badge badge-muted">2025</span>
+              </div>
+              <p class="timeline-node-body">Engineered full-stack applications including Student Productivity Manager
+                (MySQL + Python) and WeatherNow API hub.</p>
+            </div>
+          </div>
+
+          <div class="timeline-node reveal-init">
+            <div class="timeline-node-marker"></div>
+            <div class="timeline-node-content">
+              <div class="timeline-node-header">
+                <h3 class="timeline-node-title">Java DSA Problem-Solving & AI Systems</h3>
+                <span class="badge badge-amber">2025 – 2026 (Active)</span>
+              </div>
+              <p class="timeline-node-body">Accelerated algorithmic solving in Java (131+ LeetCode problems), built the
+                AI Resume Analyzer ATS pipeline, and competed in Vadodara Hackathon 6.0.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials & Certifications Section -->
+    <section class="credentials-section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">VERIFIED CREDENTIALS</span>
+          <h2 class="section-title">Achievements & Certifications</h2>
+          <p class="section-subtitle">Recognitions and verified simulations completed during university tenure.</p>
+        </div>
+
+        <div class="credentials-grid">
+
+          <div class="cred-card reveal-init">
+            <div>
+              <div class="cred-header">
+                <div class="cred-icon-wrap">🏆</div>
+                <div>
+                  <h3 class="cred-title">Vadodara Hackathon 6.0</h3>
+                  <div class="cred-issuer">Parul Innovation & Entrepreneurship Research Centre</div>
+                </div>
+              </div>
+              <p
+                style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--space-4);">
+                Certificate of Participation in competitive university hackathon sprint, solving real-world challenge
+                statements.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-sm btn-open-cert-modal"
+              data-cert-name="Vadodara Hackathon 6.0 Certificate of Participation">
+              View Credential Details →
+            </button>
+          </div>
+
+          <div class="cred-card reveal-init reveal-delay-1">
+            <div>
+              <div class="cred-header">
+                <div class="cred-icon-wrap">📊</div>
+                <div>
+                  <h3 class="cred-title">Deloitte Data Analytics Job Simulation</h3>
+                  <div class="cred-issuer">Forage Virtual Experience Program</div>
+                </div>
+              </div>
+              <p
+                style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--space-4);">
+                Practical simulation analyzing enterprise datasets, visualizing key business indicators, and framing
+                analytical insights.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-sm btn-open-cert-modal"
+              data-cert-name="Deloitte Data Analytics Job Simulation">
+              View Credential Details →
+            </button>
+          </div>
+
+          <div class="cred-card reveal-init reveal-delay-2">
+            <div>
+              <div class="cred-header">
+                <div class="cred-icon-wrap">☕</div>
+                <div>
+                  <h3 class="cred-title">HackerRank Java Language Proficiency</h3>
+                  <div class="cred-issuer">HackerRank Verified Domain Track</div>
+                </div>
+              </div>
+              <p
+                style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--space-4);">
+                Earned verified proficiency badge in Java programming concepts, syntax, and object-oriented
+                implementations.
+              </p>
+            </div>
+            <a href="https://www.hackerrank.com/profile/yp673179" target="_blank" rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm">
+              Verify on HackerRank ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header text-left">
+          <span class="section-tag">GET IN TOUCH</span>
+          <h2 class="section-title">Let's Connect & Collaborate</h2>
+          <p class="section-subtitle">Open to Software Engineering internships, full-stack development roles, and
+            technical discussions.</p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Direct Channels Panel -->
+          <div class="contact-info-panel reveal-init">
+            <div class="contact-channels-list">
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">✉️</div>
+                  <div>
+                    <div class="channel-name">Email</div>
+                    <div class="channel-value">yp673179@gmail.com</div>
+                  </div>
+                </div>
+                <div class="contact-channel-actions">
+                  <a href="mailto:yp673179@gmail.com" class="btn btn-secondary btn-sm">Email ↗</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-text="yp673179@gmail.com">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">📱</div>
+                  <div>
+                    <div class="channel-name">Phone</div>
+                    <div class="channel-value">+91 8521546259</div>
+                  </div>
+                </div>
+                <div class="contact-channel-actions">
+                  <a href="tel:+918521546259" class="btn btn-secondary btn-sm">Call ↗</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-text="+918521546259">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">💬</div>
+                  <div>
+                    <div class="channel-name">WhatsApp</div>
+                    <div class="channel-value">+91 8521546259</div>
+                  </div>
+                </div>
+                <a href="https://wa.me/918521546259" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">Chat ↗</a>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">💼</div>
+                  <div>
+                    <div class="channel-name">LinkedIn</div>
+                    <div class="channel-value">linkedin.com/in/yogesh090</div>
+                  </div>
+                </div>
+                <a href="https://www.linkedin.com/in/yogesh090/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">Connect ↗</a>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">🐙</div>
+                  <div>
+                    <div class="channel-name">GitHub</div>
+                    <div class="channel-value">github.com/yogesh-pandey090</div>
+                  </div>
+                </div>
+                <a href="https://github.com/yogesh-pandey090" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">Profile ↗</a>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="contact-channel-details">
+                  <div class="channel-icon">📍</div>
+                  <div>
+                    <div class="channel-name">Location</div>
+                    <div class="channel-value">Vadodara, Gujarat, India</div>
+                  </div>
+                </div>
+                <span class="badge badge-muted">UTC+5:30</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Contact Form Panel -->
+          <div class="contact-form-panel reveal-init reveal-delay-1">
+            <form id="portfolio-contact-form" novalidate>
+              <input type="text" id="contact-website" name="website" class="contact-hp-field" tabindex="-1"
+                autocomplete="off" aria-hidden="true">
+
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Alex Johnson" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="alex@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="form-input"
+                  placeholder="Software Engineering Internship / Project Discussion" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" name="message" class="form-textarea"
+                  placeholder="Hello Yogesh, I came across your portfolio and would like to discuss..."
+                  required></textarea>
+              </div>
+
+              <button type="submit" id="btn-contact-submit" class="btn btn-primary" style="width: 100%;">
+                <span class="btn-icon">🚀</span> Send Message
+              </button>
+
+              <div class="form-status-msg" id="form-status-msg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">&lt;YR /&gt; Yogesh Raj</div>
+          <div class="footer-copy">Software Engineer & AI/ML Developer · Parul University</div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://github.com/yogesh-pandey090" target="_blank" rel="noopener noreferrer" class="social-pill"
+            aria-label="GitHub">GitHub</a>
+          <a href="https://www.linkedin.com/in/yogesh090/" target="_blank" rel="noopener noreferrer" class="social-pill"
+            aria-label="LinkedIn">LinkedIn</a>
+          <a href="https://leetcode.com/u/Yogesh_090/" target="_blank" rel="noopener noreferrer" class="social-pill"
+            aria-label="LeetCode">LeetCode</a>
+        </div>
+        <div class="footer-copy">
+          © 2026 Yogesh Raj. Crafted with precision & engineering discipline.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ask Yogesh AI Assistant Floating Launcher & Chat Window -->
+  <aside aria-label="AI Portfolio Assistant">
+    <div class="ai-launcher" id="ai-launcher">
+      <div class="ai-launcher-tooltip">Ask Yogesh AI</div>
+      <div class="ai-robot-stage" id="ai-robot-stage" aria-hidden="true">
+        <div class="ai-robot-hi-bubble">Hi!</div>
+        <div class="ai-robot-clip">
+          <div class="ai-robot-actor">
+            <svg class="ai-robot-svg" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="yrRobotBodyGrad" cx="38%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="58%" stop-color="#e2e8f0" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </radialGradient>
+                <radialGradient id="yrRobotHeadGrad" cx="36%" cy="26%" r="74%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="62%" stop-color="#e8ecf8" />
+                  <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.72" />
+                </radialGradient>
+                <linearGradient id="yrVisorGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#141829" />
+                  <stop offset="55%" stop-color="#060811" />
+                  <stop offset="100%" stop-color="#020308" />
+                </linearGradient>
+                <linearGradient id="yrNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#c084fc" />
+                </linearGradient>
+                <filter id="yrNeonGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Torso & Legs (tucks into orb) -->
+              <rect x="37" y="75" width="46" height="40" rx="20" fill="url(#yrRobotBodyGrad)" />
+              <rect x="42" y="108" width="15" height="16" rx="7.5" fill="url(#yrRobotBodyGrad)" />
+              <rect x="63" y="108" width="15" height="16" rx="7.5" fill="url(#yrRobotBodyGrad)" />
+              <!-- Glowing foot soles -->
+              <rect x="45" y="117" width="9" height="3" rx="1.5" fill="url(#yrNeonGrad)" filter="url(#yrNeonGlow)" />
+              <rect x="66" y="117" width="9" height="3" rx="1.5" fill="url(#yrNeonGrad)" filter="url(#yrNeonGlow)" />
+
+              <!-- Left Resting Arm -->
+              <ellipse cx="32" cy="91" rx="8.5" ry="14" transform="rotate(14 32 91)" fill="url(#yrRobotBodyGrad)" />
+
+              <!-- Right Waving Arm -->
+              <g class="ai-robot-arm-wave">
+                <path d="M80 83 C91 79, 102 69, 104 57 C105 51, 99 47, 94 50 C88 54, 84 66, 77 75 Z" fill="url(#yrRobotBodyGrad)" />
+                <ellipse cx="99" cy="54" rx="5.5" ry="7" transform="rotate(18 99 54)" fill="#1e1b4b" stroke="url(#yrNeonGrad)" stroke-width="2" filter="url(#yrNeonGlow)" />
+              </g>
+
+              <!-- Glowing Collar Ring -->
+              <ellipse cx="60" cy="75" rx="18" ry="4.5" fill="none" stroke="url(#yrNeonGrad)" stroke-width="3" filter="url(#yrNeonGlow)" />
+
+              <!-- Head Assembly -->
+              <g class="ai-robot-head">
+                <circle cx="60" cy="44" r="33" fill="url(#yrRobotHeadGrad)" />
+                <!-- Side Ear Ring -->
+                <ellipse cx="27.5" cy="46" rx="4.5" ry="10.5" fill="#131628" stroke="url(#yrNeonGrad)" stroke-width="2.4" filter="url(#yrNeonGlow)" />
+                <!-- Glossy Dark Visor -->
+                <path d="M40 31 C49 20, 77 20, 86 35 C92 45, 87 64, 72 67 C56 70, 38 62, 35 48 C33 40, 36 35, 40 31 Z" fill="url(#yrVisorGrad)" stroke="rgba(168,85,247,0.35)" stroke-width="1.2" />
+                <!-- Visor Specular Reflection -->
+                <path d="M45 29 C53 23, 70 23, 79 30" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+                <!-- Happy Curved Glowing Eyes (^ ^) -->
+                <path class="ai-robot-eye" d="M47 45 C49 38, 57 38, 59 45" stroke="url(#yrNeonGrad)" stroke-width="4.2" stroke-linecap="round" filter="url(#yrNeonGlow)" />
+                <path class="ai-robot-eye" d="M67 45 C69 38, 77 38, 79 45" stroke="url(#yrNeonGrad)" stroke-width="4.2" stroke-linecap="round" filter="url(#yrNeonGlow)" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <button class="ai-launcher-btn" id="ai-launcher-btn" aria-label="Open Ask Yogesh AI Assistant">
+        <div class="ai-orb-core"></div>
+        <span class="ai-launcher-badge">AI</span>
+      </button>
+    </div>
+
+    <!-- AI Chat Window Panel -->
+    <div class="ai-chat-window" id="ai-chat-window" role="dialog" aria-labelledby="ai-chat-heading" aria-modal="true">
+      <div class="ai-chat-header">
+        <div class="ai-header-info">
+          <div class="ai-avatar">
+            <div class="ai-orb-core" style="width: 14px; height: 14px;"></div>
+          </div>
+          <div>
+            <div class="ai-name-title" id="ai-chat-heading">
+              Ask Yogesh AI <span class="badge badge-emerald" style="font-size: 9px; padding: 1px 4px;">Verified</span>
+            </div>
+            <div class="ai-status-text">● Portfolio Knowledge Grounded</div>
+          </div>
+        </div>
+        <button class="btn-ghost" id="ai-close-btn" aria-label="Close AI Assistant">✕</button>
+      </div>
+
+      <div class="ai-chat-messages" id="ai-chat-messages">
+        <div class="chat-bubble bot">
+          👋 Hello! I am Yogesh's AI assistant. Ask me anything about his <strong>projects</strong>, <strong>Java DSA
+            problem-solving track</strong>, <strong>education at Parul University</strong>, or <strong>internship
+            availability</strong>.
+        </div>
+      </div>
+
+      <!-- Suggested Quick Prompt Pills -->
+      <div class="ai-suggested-prompts">
+        <button class="prompt-pill">🚀 Show Projects</button>
+        <button class="prompt-pill">📄 Download Resume</button>
+        <button class="prompt-pill">🐙 Open GitHub</button>
+        <button class="prompt-pill">📜 Deloitte Certificate</button>
+        <button class="prompt-pill">🔄 Refresh Stats</button>
+        <button class="prompt-pill">📬 Go to Contact</button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <div class="ai-chat-input-bar">
+        <input type="text" class="ai-input-field" id="ai-input-field" placeholder="Ask a question about Yogesh..."
+          autocomplete="off">
+        <button class="ai-send-btn" id="ai-send-btn" aria-label="Send query">➤</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Reusable Case Study Modal -->
+  <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true"
+    aria-labelledby="modal-case-study-heading">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modal-close-case-study" aria-label="Close modal">✕</button>
+      <div id="modal-case-study-content"></div>
+    </div>
+  </div>
+
+  <!-- Reusable Credentials Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-heading">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modal-close-cert" aria-label="Close modal">✕</button>
+      <div id="modal-cert-content"></div>
+    </div>
+  </div>
+
+  <!-- Main ES Module Script -->
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

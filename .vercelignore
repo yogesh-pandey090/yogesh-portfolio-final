@@ -1,0 +1,8 @@
+# Exclude local-only, test, and documentation files from Vercel deployments
+.env
+.env.local
+.env.*.local
+data/
+tests/
+*.md
+.git/

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yogesh-pandey090.github.io/yogesh-portfolio/sitemap.xml

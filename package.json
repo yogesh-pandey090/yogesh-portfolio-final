@@ -1,0 +1,15 @@
+{
+  "name": "yogesh-portfolio",
+  "version": "2.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Yogesh Raj — 3D AI Developer Portfolio & Command Center",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "check": "node tests/syntax.check.mjs",
+    "test": "node --test tests/api.test.mjs tests/profiles.test.mjs tests/browser.test.mjs",
+    "test:api": "node --test tests/api.test.mjs tests/profiles.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "test:ai-live": "node --test tests/ai-live.test.mjs"
+  }
+}
